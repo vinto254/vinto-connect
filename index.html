@@ -35,13 +35,40 @@ h1 span,h2 span{color:var(--gold)}
 section.market{padding:80px 8%}
 .heading{text-align:center;margin-bottom:40px}
 .heading h2,.trust h2,.join h2{font:40px Georgia,serif;margin:18px 0}
-.heading p,.trust p,.join p{color:var(--muted);line-height:1.8}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.card{background:#141414;border:1px solid #302a20;padding:25px 20px;min-height:165px;transition:.2s;cursor:pointer}
-.card:hover,.card:focus{border-color:var(--gold);transform:translateY(-4px);outline:none}
+
+/* NINE-CARD CATEGORY GRID */
+.grid{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:20px;
+ max-width:1150px;
+ margin:0 auto;
+}
+.card{
+ background:#141414;
+ border:1px solid #302a20;
+ padding:25px 20px;
+ min-height:175px;
+ transition:.2s;
+ cursor:pointer;
+ border-radius:5px;
+}
+.card:hover,.card:focus{
+ border-color:var(--gold);
+ transform:translateY(-4px);
+ outline:none;
+}
 .card .icon{font-size:27px;color:var(--gold)}
 .card h3{margin:17px 0 10px;font:20px Georgia,serif}
 .card p{color:#999;font-size:13px;line-height:1.6}
+.card.other-category-card{
+ border-color:var(--gold);
+ background:linear-gradient(145deg,#201b11,#141414);
+}
+.card.other-category-card:hover{
+ box-shadow:0 0 18px #d9b66b33;
+}
+.heading p,.trust p,.join p{color:var(--muted);line-height:1.8}
 .trust{padding:75px 10%;background:#15130f;text-align:center}
 .trust p{max-width:650px;margin:0 auto 25px}
 .join{text-align:center;padding:80px 20px}
@@ -89,16 +116,25 @@ footer{border-top:1px solid #292929;padding:28px 8%;display:flex;justify-content
 .buy-button{margin-top:12px}
 .category-tools{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:30px 0 12px}
 #categoryMessage{color:var(--gold);font-size:14px;text-align:center;margin:15px 0}
+
 @media(max-width:850px){
- nav{display:none}.hero{padding:70px 7%}.emblem{font-size:150px}h1{font-size:45px}
- .grid,.dash-grid{grid-template-columns:repeat(2,1fr)}
+ nav{display:none}
+ .hero{padding:70px 7%}
+ .emblem{font-size:150px}
+ h1{font-size:45px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dash-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:500px){
- header{padding:16px 4%}header .logo{font-size:17px}header button{padding:10px;font-size:11px}
- .hero{display:block}.emblem{font-size:110px;text-align:center;margin-top:25px}
+ header{padding:16px 4%}
+ header .logo{font-size:17px}
+ header button{padding:10px;font-size:11px}
+ .hero{display:block}
+ .emblem{font-size:110px;text-align:center;margin-top:25px}
  .grid,.dash-grid,.panel .service-grid{grid-template-columns:1fr}
  .heading h2,.trust h2,.join h2{font-size:31px}
- footer{flex-direction:column}#vintoDashboard{padding:25px 5%}
+ footer{flex-direction:column}
+ #vintoDashboard{padding:25px 5%}
 }
 </style>
 </head>
@@ -145,16 +181,35 @@ footer{border-top:1px solid #292929;padding:28px 8%;display:flex;justify-content
   <p>Whatever your project needs, discover the right expertise.</p>
  </div>
 
+ <!-- ALL NINE MARKETPLACE CATEGORIES -->
  <div class="grid">
-  <div class="card" role="button" tabindex="0" onclick="filterCategory('Graphic Design')"><div class="icon">✳</div><h3>Graphic Design</h3><p>Logos, branding, posters and creative designs.</p></div>
-  <div class="card" role="button" tabindex="0" onclick="filterCategory('Programming')"><div class="icon">⌘</div><h3>Programming</h3><p>Websites, applications and software solutions.</p></div>
-  <div class="card" role="button" tabindex="0" onclick="filterCategory('Writing')"><div class="icon">✎</div><h3>Writing</h3><p>Articles, content writing and editing.</p></div>
-  <div class="card" role="button" tabindex="0" onclick="filterCategory('Marketing')"><div class="icon">◈</div><h3>Marketing</h3><p>Social media and digital marketing services.</p></div>
-  <div class="card" role="button" tabindex="0" onclick="filterCategory('Video Editing')"><div class="icon">▶</div><h3>Video Editing</h3><p>Video production and creative editing.</p></div>
-  <div class="card" role="button" tabindex="0" onclick="filterCategory('Virtual Assistance')"><div class="icon">◎</div><h3>Virtual Assistance</h3><p>Online administrative support.</p></div>
-  <div class="card" role="button" tabindex="0" onclick="filterCategory('Education')"><div class="icon">✧</div><h3>Education</h3><p>Tutoring and educational services.</p></div>
-  <div class="card" role="button" tabindex="0" onclick="filterCategory('Business Services')"><div class="icon">▣</div><h3>Business Services</h3><p>Professional business solutions.</p></div>
-  <div class="card" role="button" tabindex="0" onclick="filterCategory('Other')"><div class="icon">✦</div><h3>Other Categories</h3><p>Explore additional services that do not fit the categories above.</p></div>
+  <div class="card" role="button" tabindex="0" onclick="filterCategory('Graphic Design')">
+   <div class="icon">✳</div><h3>Graphic Design</h3><p>Logos, branding, posters and creative designs.</p>
+  </div>
+  <div class="card" role="button" tabindex="0" onclick="filterCategory('Programming')">
+   <div class="icon">⌘</div><h3>Programming</h3><p>Websites, applications and software solutions.</p>
+  </div>
+  <div class="card" role="button" tabindex="0" onclick="filterCategory('Writing')">
+   <div class="icon">✎</div><h3>Writing</h3><p>Articles, content writing and editing.</p>
+  </div>
+  <div class="card" role="button" tabindex="0" onclick="filterCategory('Marketing')">
+   <div class="icon">◈</div><h3>Marketing</h3><p>Social media and digital marketing services.</p>
+  </div>
+  <div class="card" role="button" tabindex="0" onclick="filterCategory('Video Editing')">
+   <div class="icon">▶</div><h3>Video Editing</h3><p>Video production and creative editing.</p>
+  </div>
+  <div class="card" role="button" tabindex="0" onclick="filterCategory('Virtual Assistance')">
+   <div class="icon">◎</div><h3>Virtual Assistance</h3><p>Online administrative support.</p>
+  </div>
+  <div class="card" role="button" tabindex="0" onclick="filterCategory('Education')">
+   <div class="icon">✧</div><h3>Education</h3><p>Tutoring and educational services.</p>
+  </div>
+  <div class="card" role="button" tabindex="0" onclick="filterCategory('Business Services')">
+   <div class="icon">▣</div><h3>Business Services</h3><p>Professional business solutions.</p>
+  </div>
+  <div class="card other-category-card" role="button" tabindex="0" onclick="filterCategory('Other')" aria-label="Show Other Categories services">
+   <div class="icon">✦</div><h3>Other Categories</h3><p>Explore additional services that do not fit the categories above.</p>
+  </div>
  </div>
 
  <div style="max-width:950px;margin:40px auto 0">
@@ -981,10 +1036,8 @@ async function loadServices(){
 
   allPublicServices=data||[];
 
-  // Homepage category results
   renderPublicServices();
 
-  // Dashboard marketplace always shows all services
   if(dashboardContainer){
    dashboardContainer.innerHTML="";
 
@@ -1183,7 +1236,7 @@ async function logout(){
  }
 }
 
-// Allow keyboard users to activate category cards
+// KEYBOARD ACCESS FOR CATEGORY CARDS
 document.querySelectorAll(".card[role='button']").forEach(card=>{
  card.addEventListener("keydown",function(event){
   if(event.key==="Enter"||event.key===" "){
@@ -1196,6 +1249,4 @@ document.querySelectorAll(".card[role='button']").forEach(card=>{
 </body>
 </html>
 ```
-
-
 
